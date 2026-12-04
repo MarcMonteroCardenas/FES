@@ -3,6 +3,8 @@
 # Tots els textos d'entrada es proporcionen per evitar entrada interactiva.
 ###
 
+import math 
+
 # Exercici 1 - Bàsic. Conversió segura de tensions
 # Per a cada text de tensions, intenta convertir-lo amb float.
 # Captura ValueError i mostra 'Tensió incorrecta' en aquest cas.
@@ -11,6 +13,14 @@
 # Cas límit: '0' és una mesura vàlida.
 tensions = ["3.3", "avaria", "0"]
 # TODO: escriu el bucle i el tractament de ValueError.
+
+for text in tensions:
+    try: 
+        tens = float(text)
+    except ValueError:
+        print("La tensio es incorrecta")
+    else:
+        print(f"La tensio es: {tens}")
 
 # Exercici 2 - Bàsic. Humitat amb contracte
 # Defineix validar_humitat(text) que retorni un float finit dins [0, 100].
@@ -22,6 +32,14 @@ tensions = ["3.3", "avaria", "0"]
 entrades_humitat = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
 # TODO: defineix la funció i mostra resultats o un missatge de rebuig.
 
+def validar_humitat(text):
+    humitat = float(text)
+    if not math.isfinite(humitat):
+        raise ValueError("La humitat ha de ser finita.")
+    if humitat < 0 or humitat > 100:
+        raise ValueError("La humitat ha d'estar entre 0 i 100.")
+    return humitat 
+
 # Exercici 3 - Intermedi. Fitxer absent i finalització
 # Dins de TemporaryDirectory crea només una ruta a 'absent.txt' amb Path.
 # Intenta obrir-la en mode lectura, amb encoding='utf-8'.
@@ -32,6 +50,8 @@ entrades_humitat = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
 # Sortida esperada: T1=21.5 / Intent acabat.
 # Mantén tots els fitxers dins de la carpeta temporal.
 # TODO: importa Path i TemporaryDirectory i prova els dos camins.
+
+
 
 # Exercici 4 - Repte opcional. Filtrar lectures de temperatura
 # Defineix filtrar_temperatures(textos) que retorni (valides, rebutjades).
